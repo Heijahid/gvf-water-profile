@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradually Varied Flow Profile | পানির উপরিতলের প্রোফাইল</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Gradually Varied Flow Profile <small>পানির উপরিতলের প্রোফাইল</small></h1>
+<p>Water surface profiles in a rectangular or trapezoidal channel: profile type (M1 to A3), the direct step method, an RK4 cross-check and the hydraulic jump below a sluice gate. SI units. Learning tool.</p></header>
+<main>
+<section class="card"><h2>Channel</h2>
+<div class="row"><label>Bottom width b (m)<input id="b" type="number" step="any" value="5"></label><label>Side slope z (H:1V)<input id="z" type="number" step="any" value="0"></label>
+<label>Manning n<input id="n" type="number" step="any" value="0.015"></label><label>Bed slope S0<input id="S0" type="number" step="any" value="0.0005"></label><label>Discharge Q (m³/s)<input id="Q" type="number" step="any" value="20"></label></div>
+<h2>1. Profile from a control</h2>
+<div class="row"><label>Control depth (m)<input id="y1" type="number" step="any" value="4"></label><label>End depth (m, blank = auto)<input id="y2" type="number" step="any" placeholder="auto"></label><label>Steps<input id="N" type="number" step="1" value="400"></label></div>
+<p class="hint">Example: a weir holds 4 m of water. The auto end depth is 1 % from normal depth for M1, S2 and S3 curves, and 1 % from critical depth for M2.</p>
+<button id="bP" class="primary" type="button">Compute profile</button>
+<h2>2. Hydraulic jump below a sluice gate (mild slope)</h2>
+<div class="row"><label>Depth at vena contracta (m)<input id="yg" type="number" step="any" value="0.35"></label><button id="bJ" class="primary" type="button">Find the jump</button></div>
+<p id="err" class="err" role="alert"></p></section>
+<section class="card"><h2>Water surface</h2><div class="legend"><span><i style="background:#1d4e89"></i>Water surface</span><span><i style="background:#7a5c3a"></i>Bed</span><span><i style="background:#2e8b57"></i>Normal depth line</span><span><i style="background:#c0392b"></i>Critical depth line</span></div><div id="plot"></div></section>
+<section class="card"><h2>Results / ফলাফল</h2><div id="res"><p class="hint">Press a button.</p></div></section>
+</main><footer>MIT · Heijahid · Prismatic channels, steady flow, Manning friction, g = 9.81 m/s².</footer>
+<script src="gvf.js"></script><script src="app.js"></script></body></html>
